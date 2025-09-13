@@ -675,66 +675,358 @@ body {
     }
 }
 
-/* Responsive Design */
+/* Mobile-First Responsive Design */
 @media (max-width: 768px) {
+    /* Typography adjustments */
     .hero h2 {
         font-size: 2rem;
+        line-height: 1.2;
     }
     
     .hero p {
         font-size: 1.1rem;
+        padding: 0 1rem;
+    }
+    
+    /* Header mobile optimizations */
+    .header {
+        padding: 0.75rem 0;
     }
     
     .header-content {
         flex-direction: column;
         gap: 1rem;
+        text-align: center;
     }
     
+    .logo h1 {
+        font-size: 1.25rem;
+    }
+    
+    /* Navigation mobile friendly */
     .nav {
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1.25rem;
+        min-height: 44px; /* Apple's minimum touch target */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Form improvements for mobile */
+    .input-section {
+        padding: 1.5rem;
+        margin: 0 0.5rem 2rem;
+    }
+    
+    .form-group textarea,
+    .form-group input[type="url"] {
+        font-size: 16px; /* Prevents zoom on iOS */
+        min-height: 44px;
+        padding: 1rem;
+    }
+    
+    .form-group textarea {
+        min-height: 120px;
+        resize: none; /* Prevent resize on mobile */
+    }
+    
+    /* Button improvements */
+    .form-actions {
+        flex-direction: column;
         gap: 1rem;
     }
     
-    .form-actions {
-        flex-direction: column;
+    .btn-primary,
+    .btn-secondary,
+    .learn-more-btn,
+    .feedback-btn {
+        min-height: 44px;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        touch-action: manipulation; /* Improves touch responsiveness */
+    }
+    
+    /* Tab buttons mobile friendly */
+    .tab-button {
+        padding: 1rem 1.5rem;
+        min-height: 44px;
+        font-size: 1rem;
+    }
+    
+    /* Results section mobile */
+    .results-section {
+        margin: 0 0.5rem;
+        padding: 1.5rem;
     }
     
     .risk-score {
         flex-direction: column;
         text-align: center;
-        gap: 1rem;
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
     }
     
-    .feedback-buttons {
-        justify-content: center;
+    .risk-meter {
+        width: 100px;
+        height: 100px;
     }
     
-    .stats-grid {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 1rem;
-    }
-    
-    .toast {
-        min-width: 280px;
-        margin: 0 1rem 0.5rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .container {
+    /* Education cards mobile */
+    .education-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
         padding: 0 0.5rem;
-    }
-    
-    .input-section,
-    .results-section {
-        padding: 1.5rem;
     }
     
     .education-card {
         padding: 1.5rem;
     }
     
+    /* Feedback buttons */
+    .feedback-buttons {
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .feedback-btn {
+        flex: 1;
+        max-width: 140px;
+    }
+    
+    /* Stats grid mobile */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 0 0.5rem;
+    }
+    
+    /* Toast notifications mobile */
+    .toast {
+        min-width: 280px;
+        margin: 0 1rem 0.5rem;
+        max-width: calc(100vw - 2rem);
+    }
+    
+    /* Loading overlay mobile */
+    .loading-spinner {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+}
+
+/* Ultra-mobile (phones) optimizations */
+@media (max-width: 480px) {
+    /* Overall container */
+    .container {
+        padding: 0 0.25rem;
+    }
+    
+    /* Typography for small screens */
     .hero h2 {
-        font-size: 1.8rem;
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        padding: 0 0.5rem;
+    }
+    
+    /* Header ultra-mobile */
+    .header {
+        padding: 0.5rem 0;
+    }
+    
+    .logo {
+        gap: 0.5rem;
+    }
+    
+    .logo i {
+        font-size: 1.5rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.1rem;
+    }
+    
+    /* Navigation ultra-compact */
+    .nav {
+        gap: 0.25rem;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Forms ultra-mobile */
+    .input-section,
+    .results-section {
+        padding: 1rem;
+        margin: 0 0.25rem 1.5rem;
+        border-radius: var(--border-radius);
+    }
+    
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    .form-group label {
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-group textarea {
+        min-height: 100px;
+        font-size: 16px; /* Prevent zoom */
+        line-height: 1.4;
+    }
+    
+    /* Tab buttons ultra-compact */
+    .input-tabs {
+        margin-bottom: 1.5rem;
+    }
+    
+    .tab-button {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        min-height: 40px;
+    }
+    
+    /* Buttons ultra-mobile */
+    .btn-primary,
+    .btn-secondary {
+        padding: 1rem;
+        font-size: 0.95rem;
+        width: 100%;
+    }
+    
+    /* Risk meter ultra-small */
+    .risk-meter {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .risk-level {
+        font-size: 1.25rem;
+    }
+    
+    .confidence-score {
+        font-size: 0.9rem;
+    }
+    
+    /* Detection details compact */
+    .detection-details,
+    .educational-insights,
+    .recommendations {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .detection-details h4,
+    .educational-insights h4,
+    .recommendations h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    /* Education cards ultra-mobile */
+    .education-card {
+        padding: 1.25rem;
+    }
+    
+    .card-icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 0.75rem;
+    }
+    
+    .card-icon i {
+        font-size: 1.75rem;
+    }
+    
+    .education-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .education-card p {
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    /* Feedback buttons ultra-compact */
+    .feedback-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .feedback-btn {
+        width: 100%;
+        max-width: none;
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Stats ultra-mobile */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .stat-card {
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    /* System status compact */
+    .system-status {
+        padding: 1.5rem 1rem;
+    }
+    
+    .system-status h3 {
+        font-size: 1.2rem;
+    }
+    
+    /* Toast ultra-mobile */
+    .toast {
+        min-width: 260px;
+        margin: 0 0.5rem 0.5rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Loading spinner compact */
+    .loading-spinner {
+        padding: 1.25rem;
+        margin: 0 0.5rem;
+    }
+    
+    .spinner {
+        width: 32px;
+        height: 32px;
+        border-width: 3px;
+    }
+    
+    /* Educational content detail */
+    .education-detail {
+        padding: 0 0.25rem;
+    }
+    
+    .back-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
     }
 }
 

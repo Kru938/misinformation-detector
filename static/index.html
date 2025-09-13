@@ -2,11 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#2563eb">
     <title>AI-Powered Misinformation Detector</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome with fallback -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous" onerror="this.remove()">
+    <!-- Google Fonts with fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <!-- Fallback styles for when external resources fail -->
+    <style>
+        /* Fallback if Font Awesome doesn't load */
+        .fas:before { content: '●'; }
+        .fa-shield-alt:before { content: '🛡️'; }
+        .fa-search:before { content: '🔍'; }
+        .fa-eraser:before { content: '🗑️'; }
+        .fa-thumbs-up:before { content: '👍'; }
+        .fa-thumbs-down:before { content: '👎'; }
+        .fa-exclamation-triangle:before { content: '⚠️'; }
+        .fa-eye:before { content: '👁️'; }
+        .fa-brain:before { content: '🧠'; }
+        .fa-heart:before { content: '❤️'; }
+        .fa-arrow-left:before { content: '←'; }
+        .fa-spinner:before { content: '⏳'; }
+        .fa-check-circle:before { content: '✅'; }
+        .fa-times-circle:before { content: '❌'; }
+        .fa-info-circle:before { content: 'ℹ️'; }
+    </style>
 </head>
 <body>
     <div class="container">

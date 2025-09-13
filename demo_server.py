@@ -261,7 +261,8 @@ def main():
     print(f"⏹️  Press Ctrl+C to stop the server")
     
     try:
-        server = HTTPServer(('localhost', port), DemoMisinformationAPI)
+        # Listen on all interfaces (0.0.0.0) so mobile devices can connect
+        server = HTTPServer(('0.0.0.0', port), DemoMisinformationAPI)
         server.serve_forever()
     except KeyboardInterrupt:
         print("\n⏹️  Server stopped by user")

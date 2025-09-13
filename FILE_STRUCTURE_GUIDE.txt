@@ -1,0 +1,445 @@
+================================================================================
+                  AI MISINFORMATION DETECTOR - FILE STRUCTURE GUIDE
+================================================================================
+
+📁 PROJECT DIRECTORY: C:\Users\Krunal\Projects\misinformation-detector\
+
+================================================================================
+📂 ROOT DIRECTORY FILES
+================================================================================
+
+📄 demo_server.py
+├─ PURPOSE: Simple HTTP server for testing and demo purposes
+├─ WHAT IT CONTAINS:
+│  ├─ Python HTTP server that serves static files
+│  ├─ Mock API endpoints for misinformation detection
+│  ├─ Simple analysis logic using keyword matching
+│  ├─ CORS headers for cross-origin requests
+│  └─ Demo statistics and educational content endpoints
+├─ KEY FUNCTIONS:
+│  ├─ DemoMisinformationAPI class (handles HTTP requests)
+│  ├─ handle_detection_request() - processes analysis requests
+│  ├─ handle_feedback_request() - handles user feedback
+│  └─ send_educational_content() - serves educational content
+└─ RUN WITH: python demo_server.py
+
+📄 requirements.txt
+├─ PURPOSE: Lists all Python dependencies needed for the project
+├─ WHAT IT CONTAINS:
+│  ├─ FastAPI framework dependencies
+│  ├─ Google Cloud AI/ML libraries
+│  ├─ Web scraping and content analysis tools
+│  ├─ Database and storage libraries
+│  ├─ Testing and development tools
+│  └─ Security and utility packages
+└─ INSTALL WITH: pip install -r requirements.txt
+
+📄 pyproject.toml
+├─ PURPOSE: Modern Python project configuration file
+├─ WHAT IT CONTAINS:
+│  ├─ Project metadata (name, version, description)
+│  ├─ Build system configuration
+│  ├─ Dependencies specification
+│  ├─ Optional dependencies for different features
+│  ├─ Development tools configuration (black, isort, mypy)
+│  └─ Project URLs and author information
+└─ USED FOR: pip install -e . (editable install)
+
+📄 README.md
+├─ PURPOSE: Main project documentation
+├─ WHAT IT CONTAINS:
+│  ├─ Project overview and objectives
+│  ├─ Technology stack description
+│  ├─ Planned features and architecture
+│  ├─ Installation instructions
+│  ├─ Usage examples
+│  └─ Contributing guidelines
+└─ FORMAT: Markdown with emojis and structured sections
+
+📄 README_UI.md
+├─ PURPOSE: User interface specific documentation
+├─ WHAT IT CONTAINS:
+│  ├─ UI features overview
+│  ├─ Step-by-step usage guide
+│  ├─ Browser compatibility information
+│  ├─ Customization instructions
+│  ├─ Production deployment guide
+│  └─ Troubleshooting tips
+└─ FORMAT: Markdown with detailed screenshots and examples
+
+📄 .gitignore
+├─ PURPOSE: Specifies files Git should ignore
+├─ WHAT IT CONTAINS:
+│  ├─ Python bytecode files (__pycache__)
+│  ├─ Virtual environment directories
+│  ├─ IDE configuration files
+│  ├─ Environment variable files (.env)
+│  ├─ Log files and temporary files
+│  └─ OS-specific files (Thumbs.db, .DS_Store)
+└─ PREVENTS: Committing sensitive or temporary files
+
+📄 .env.example
+├─ PURPOSE: Template for environment variables
+├─ WHAT IT CONTAINS:
+│  ├─ Google Cloud configuration variables
+│  ├─ API keys placeholders
+│  ├─ Database connection strings
+│  ├─ Application settings
+│  └─ Security keys and secrets
+└─ USAGE: Copy to .env and fill with actual values
+
+📄 test_basic.py
+├─ PURPOSE: Basic functionality testing script
+├─ WHAT IT CONTAINS:
+│  ├─ Import tests for core modules
+│  ├─ Basic detector initialization tests
+│  ├─ Simple request creation tests
+│  └─ System verification checks
+└─ RUN WITH: python test_basic.py
+
+📄 WARP.md
+├─ PURPOSE: AI terminal/Warp specific documentation
+├─ WHAT IT CONTAINS:
+│  └─ Information about the AI terminal integration
+└─ FORMAT: Markdown documentation
+
+📄 FILE_STRUCTURE_GUIDE.txt (THIS FILE)
+├─ PURPOSE: Complete documentation of all project files
+└─ WHAT IT CONTAINS: What you're reading right now!
+
+================================================================================
+📂 src/ DIRECTORY - MAIN APPLICATION CODE
+================================================================================
+
+📄 src/__init__.py
+├─ PURPOSE: Makes src a Python package
+└─ CONTENT: Empty file (standard Python practice)
+
+📄 src/main.py
+├─ PURPOSE: Main FastAPI application entry point
+├─ WHAT IT CONTAINS:
+│  ├─ FastAPI app creation and configuration
+│  ├─ CORS middleware setup
+│  ├─ Static file serving configuration
+│  ├─ API routes integration
+│  ├─ Health check endpoints
+│  └─ Application startup/shutdown logic
+├─ KEY FUNCTIONS:
+│  ├─ create_app() - creates and configures FastAPI app
+│  ├─ main() - starts the uvicorn server
+│  ├─ root() - serves the main UI page
+│  └─ health_check() - system health endpoint
+└─ RUN WITH: python -m src.main
+
+================================================================================
+📂 src/api/ DIRECTORY - API LAYER
+================================================================================
+
+📄 src/api/__init__.py
+├─ PURPOSE: Makes api a Python package
+└─ CONTENT: Empty file
+
+📄 src/api/routes.py
+├─ PURPOSE: API endpoint definitions and handlers
+├─ WHAT IT CONTAINS:
+│  ├─ FastAPI router configuration
+│  ├─ Detection endpoint (/detect)
+│  ├─ Batch detection endpoint (/batch-detect)
+│  ├─ Result retrieval endpoint (/detection/{id})
+│  ├─ Statistics endpoint (/stats)
+│  ├─ Feedback submission endpoint (/feedback)
+│  └─ Educational content endpoint (/educational-content)
+├─ KEY FUNCTIONS:
+│  ├─ detect_misinformation() - main detection logic
+│  ├─ batch_detect_misinformation() - handles multiple requests
+│  ├─ get_detection_stats() - returns system metrics
+│  ├─ submit_feedback() - processes user feedback
+│  └─ get_educational_content() - serves learning materials
+└─ DEPENDENCIES: Uses detector.core for AI analysis
+
+📄 src/api/middleware.py
+├─ PURPOSE: Custom middleware for request/response processing
+├─ WHAT IT CONTAINS:
+│  ├─ LoggingMiddleware class (request/response logging)
+│  ├─ SecurityHeadersMiddleware class (security headers)
+│  └─ setup_middleware() function
+├─ KEY FEATURES:
+│  ├─ Request timing and logging
+│  ├─ Security headers (CORS, XSS protection)
+│  ├─ Request/response monitoring
+│  └─ Performance metrics collection
+└─ AUTOMATICALLY LOADED: By main.py during app startup
+
+================================================================================
+📂 src/detector/ DIRECTORY - AI DETECTION CORE
+================================================================================
+
+📄 src/detector/__init__.py
+├─ PURPOSE: Makes detector a Python package
+└─ CONTENT: Empty file
+
+📄 src/detector/core.py
+├─ PURPOSE: Core AI misinformation detection logic
+├─ WHAT IT CONTAINS:
+│  ├─ DetectionRequest class (input data model)
+│  ├─ DetectionResult class (output data model)
+│  ├─ MisinformationDetector class (main AI detector)
+│  ├─ Demo analysis functions (keyword-based detection)
+│  └─ Risk scoring and recommendation generation
+├─ KEY CLASSES:
+│  ├─ DetectionRequest: content, content_type, source_url, metadata
+│  ├─ DetectionResult: confidence_score, risk_level, flags, recommendations
+│  └─ MisinformationDetector: main analysis engine
+├─ KEY FUNCTIONS:
+│  ├─ detect() - main detection method
+│  ├─ _analyze_content_demo() - simple keyword analysis
+│  ├─ _analyze_source_demo() - URL credibility checking
+│  ├─ _calculate_suspicion_score() - risk calculation
+│  └─ _generate_recommendations() - advice generation
+└─ INTEGRATION: Used by api/routes.py for processing requests
+
+================================================================================
+📂 src/analyzer/ DIRECTORY - CONTENT ANALYSIS MODULES
+================================================================================
+
+📄 src/analyzer/__init__.py
+├─ PURPOSE: Makes analyzer a Python package
+└─ CONTENT: Empty file
+
+NOTE: Additional analyzer modules would go here:
+├─ content_analyzer.py (would contain detailed content analysis)
+├─ source_analyzer.py (would contain source credibility checking)
+└─ sentiment_analyzer.py (would contain emotional analysis)
+
+================================================================================
+📂 src/educator/ DIRECTORY - EDUCATIONAL CONTENT
+================================================================================
+
+📄 src/educator/__init__.py
+├─ PURPOSE: Makes educator a Python package
+└─ CONTENT: Empty file
+
+NOTE: Educational modules would include:
+├─ explanation_generator.py (would generate explanations)
+├─ content_library.py (would store educational materials)
+└─ recommendation_engine.py (would create personalized tips)
+
+================================================================================
+📂 src/config/ DIRECTORY - CONFIGURATION
+================================================================================
+
+📄 src/config/logging_config.py
+├─ PURPOSE: Logging system configuration
+├─ WHAT IT CONTAINS:
+│  ├─ Structured logging setup using structlog
+│  ├─ Log level configuration
+│  ├─ File and console logging handlers
+│  ├─ Log rotation settings
+│  └─ JSON and console log formatters
+├─ KEY FUNCTIONS:
+│  └─ setup_logging() - initializes the logging system
+└─ USED BY: main.py during application startup
+
+================================================================================
+📂 config/ DIRECTORY - APPLICATION SETTINGS
+================================================================================
+
+📄 config/__init__.py
+├─ PURPOSE: Makes config a Python package
+└─ CONTENT: Empty file
+
+📄 config/settings.py
+├─ PURPOSE: Application configuration management
+├─ WHAT IT CONTAINS:
+│  ├─ Settings class (Pydantic BaseSettings)
+│  ├─ Application configuration (name, version, debug)
+│  ├─ Google Cloud settings (project, credentials)
+│  ├─ API keys configuration (OpenAI, News API)
+│  ├─ Database settings (Firestore, Redis)
+│  ├─ Security settings (secret keys, tokens)
+│  ├─ Feature flags (enable/disable features)
+│  └─ Rate limiting and caching configuration
+├─ KEY FUNCTIONS:
+│  └─ get_settings() - returns cached settings instance
+└─ ENVIRONMENT: Reads from .env file and environment variables
+
+================================================================================
+📂 static/ DIRECTORY - FRONTEND WEB INTERFACE
+================================================================================
+
+📄 static/index.html
+├─ PURPOSE: Main web user interface
+├─ WHAT IT CONTAINS:
+│  ├─ Complete HTML structure for the web app
+│  ├─ Three main sections: Detector, Learn, Stats
+│  ├─ Text and URL analysis forms
+│  ├─ Results display components
+│  ├─ Educational content sections
+│  ├─ Statistics dashboard
+│  ├─ Feedback system
+│  └─ Loading and notification components
+├─ KEY FEATURES:
+│  ├─ Responsive design with mobile support
+│  ├─ Interactive navigation tabs
+│  ├─ Real-time analysis interface
+│  ├─ Risk assessment visualization
+│  ├─ Educational content delivery
+│  └─ User feedback collection
+└─ DEPENDENCIES: Uses styles.css and app.js
+
+📄 static/mobile.html
+├─ PURPOSE: Mobile-optimized version of the interface
+├─ WHAT IT CONTAINS:
+│  ├─ Simplified, mobile-first design
+│  ├─ Touch-optimized buttons (44px minimum)
+│  ├─ Self-contained CSS and JavaScript
+│  ├─ No external dependencies (Font Awesome, Google Fonts)
+│  ├─ iOS-friendly input handling (16px font)
+│  ├─ Emoji icons instead of icon fonts
+│  └─ Simplified analysis workflow
+├─ KEY FEATURES:
+│  ├─ Works on ALL mobile browsers
+│  ├─ Fast loading (no external resources)
+│  ├─ Touch feedback animations
+│  ├─ Prevents zoom on iOS
+│  └─ Single-column responsive layout
+└─ ACCESS: http://yourip:8000/mobile.html
+
+📄 static/css/styles.css
+├─ PURPOSE: Main stylesheet for the web interface
+├─ WHAT IT CONTAINS:
+│  ├─ CSS custom properties (color variables)
+│  ├─ Base styles and typography
+│  ├─ Component styles (buttons, cards, forms)
+│  ├─ Layout styles (grid, flexbox)
+│  ├─ Animation and transition effects
+│  ├─ Responsive breakpoints (@media queries)
+│  ├─ Mobile-specific optimizations
+│  └─ Print styles
+├─ KEY SECTIONS:
+│  ├─ :root - CSS variables for colors and spacing
+│  ├─ Base styles - typography and global styles
+│  ├─ Header and navigation styles
+│  ├─ Form and input styles
+│  ├─ Results and visualization styles
+│  ├─ Educational content styles
+│  ├─ Mobile responsive styles (@media max-width: 768px)
+│  └─ Ultra-mobile styles (@media max-width: 480px)
+└─ FEATURES: Modern CSS with flexbox, grid, and animations
+
+📄 static/js/app.js
+├─ PURPOSE: Main JavaScript application logic
+├─ WHAT IT CONTAINS:
+│  ├─ MisinformationDetectorApp class (main application)
+│  ├─ Navigation and UI management
+│  ├─ API integration functions
+│  ├─ Form handling and validation
+│  ├─ Results display and visualization
+│  ├─ Educational content management
+│  ├─ User feedback system
+│  ├─ Mobile optimization functions
+│  └─ Utility functions (toast notifications, loading)
+├─ KEY CLASSES/FUNCTIONS:
+│  ├─ MisinformationDetectorApp - main application class
+│  ├─ analyzeContent() - sends content to API for analysis
+│  ├─ displayResults() - shows analysis results
+│  ├─ switchSection() - handles navigation
+│  ├─ showEducationalContent() - displays learning materials
+│  ├─ submitFeedback() - handles user feedback
+│  ├─ Mobile optimization functions
+│  └─ Toast notification system
+└─ INTEGRATION: Calls API endpoints in src/api/routes.py
+
+📄 static/images/ (directory)
+├─ PURPOSE: Static image assets
+└─ CONTENT: Currently empty, for future images/icons
+
+================================================================================
+📂 tests/ DIRECTORY - TEST FILES
+================================================================================
+
+📄 tests/ (directory)
+├─ PURPOSE: Unit tests and integration tests
+└─ CONTENT: Currently empty, for future test files
+
+================================================================================
+📂 docs/ DIRECTORY - DOCUMENTATION
+================================================================================
+
+📄 docs/ (directory)
+├─ PURPOSE: Additional documentation and guides
+└─ CONTENT: Currently empty, for future documentation
+
+================================================================================
+🔄 HOW THE FILES WORK TOGETHER
+================================================================================
+
+1. STARTUP FLOW:
+   demo_server.py OR src/main.py → loads config/settings.py → 
+   sets up src/config/logging_config.py → initializes src/api/routes.py
+
+2. REQUEST FLOW:
+   static/index.html → static/js/app.js → API call to src/api/routes.py → 
+   src/detector/core.py → back to frontend with results
+
+3. DEVELOPMENT FLOW:
+   Edit code → requirements.txt (dependencies) → test_basic.py (testing) → 
+   demo_server.py (local testing) → src/main.py (production)
+
+4. MOBILE FLOW:
+   static/mobile.html (self-contained) → demo_server.py (backend) → 
+   analysis results displayed
+
+================================================================================
+🚀 QUICK REFERENCE - WHICH FILE TO EDIT FOR WHAT
+================================================================================
+
+TO CHANGE...                           EDIT THIS FILE...
+├─ UI Design/Layout                    static/css/styles.css
+├─ UI Functionality                    static/js/app.js
+├─ Mobile Interface                    static/mobile.html
+├─ API Endpoints                       src/api/routes.py
+├─ AI Detection Logic                  src/detector/core.py
+├─ Server Settings                     config/settings.py
+├─ Dependencies                        requirements.txt
+├─ Demo Server                         demo_server.py
+├─ Main Application                    src/main.py
+├─ Project Info                        README.md / pyproject.toml
+└─ Documentation                       This file!
+
+================================================================================
+🔧 RUNNING THE PROJECT
+================================================================================
+
+FOR QUICK DEMO:
+python demo_server.py
+
+FOR FULL APPLICATION:
+pip install -r requirements.txt
+python -m src.main
+
+FOR MOBILE TESTING:
+python demo_server.py
+Then visit: http://your-ip:8000/mobile.html
+
+FOR DEVELOPMENT:
+1. Create virtual environment: python -m venv .venv
+2. Activate: .venv\Scripts\activate (Windows) or source .venv/bin/activate (Mac/Linux)
+3. Install dependencies: pip install -r requirements.txt
+4. Set up .env file (copy from .env.example)
+5. Run: python -m src.main
+
+================================================================================
+📝 NOTES
+================================================================================
+
+- Files marked as "Currently empty" are placeholder directories for future development
+- Demo server (demo_server.py) is for testing; production should use src/main.py
+- Mobile version (mobile.html) is self-contained and works without dependencies
+- All configuration goes through config/settings.py and .env files
+- The project follows Python package structure best practices
+- Frontend is vanilla HTML/CSS/JS - no framework dependencies
+
+================================================================================
+END OF FILE STRUCTURE GUIDE
+================================================================================

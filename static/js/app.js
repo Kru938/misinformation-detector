@@ -657,7 +657,100 @@ class MisinformationDetectorApp {
     }
 }
 
+// Mobile detection and optimization
+function isMobile() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+           window.innerWidth <= 768;
+}
+
+function addMobileOptimizations() {
+    if (isMobile()) {
+        // Prevent zoom on input focus for iOS
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                // Temporarily set font-size to 16px to prevent zoom
+                input.style.fontSize = '16px';
+            });
+            input.addEventListener('blur', () => {
+                // Reset font-size
+                input.style.fontSize = '';
+            });
+        });
+
+        // Add touch-friendly classes
+        document.body.classList.add('mobile-device');
+        
+        // Improve scroll behavior on mobile
+        document.body.style.touchAction = 'manipulation';
+        
+        // Add viewport height fix for mobile browsers
+        const setVH = () => {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        };
+        setVH();
+        window.addEventListener('resize', setVH);
+        window.addEventListener('orientationchange', setVH);
+    }
+}
+
+// Add touch event support
+function addTouchSupport() {
+    // Convert click events to touch events for better mobile responsiveness
+    const buttons = document.querySelectorAll('button, .btn-primary, .btn-secondary, .nav-link, .tab-button');
+    buttons.forEach(button => {
+        button.addEventListener('touchstart', function(e) {
+            this.style.transform = 'scale(0.98)';
+        }, { passive: true });
+        
+        button.addEventListener('touchend', function(e) {
+            this.style.transform = '';
+        }, { passive: true });
+    });
+}
+
+// Fix viewport height on mobile
+function addViewportFix() {
+    // CSS custom property for real viewport height
+    const updateVH = () => {
+        const vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+    };
+    
+    updateVH();
+    window.addEventListener('resize', updateVH);
+    window.addEventListener('orientationchange', () => {
+        setTimeout(updateVH, 500); // Delay for orientation change
+    });
+}
+
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+    // Add mobile optimizations first
+    addMobileOptimizations();
+    addTouchSupport();
+    addViewportFix();
+    
+    // Then initialize the main app
     new MisinformationDetectorApp();
+    
+    // Add mobile-specific event listeners
+    if (isMobile()) {
+        // Handle virtual keyboard issues
+        window.addEventListener('resize', () => {
+            // Scroll to active element when keyboard appears
+            const activeElement = document.activeElement;
+            if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA')) {
+                setTimeout(() => {
+                    activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        });
+        
+        // Improve touch scrolling
+        document.addEventListener('touchmove', function(e) {
+            // Allow scrolling
+        }, { passive: true });
+    }
 });
