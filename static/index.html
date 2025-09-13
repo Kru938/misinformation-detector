@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Misinformation Detector</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>MisInfo Detector</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-link active" data-section="detector">Detector</a>
+                    <a href="#" class="nav-link" data-section="education">Learn</a>
+                    <a href="#" class="nav-link" data-section="stats">Stats</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Detector Section -->
+            <section id="detector-section" class="section active">
+                <div class="hero">
+                    <h2>Detect Misinformation with AI</h2>
+                    <p>Analyze text content to identify potential misinformation and get educational insights.</p>
+                </div>
+
+                <div class="detector-container">
+                    <div class="input-section">
+                        <div class="input-tabs">
+                            <button class="tab-button active" data-tab="text">Text Analysis</button>
+                            <button class="tab-button" data-tab="url">URL Analysis</button>
+                        </div>
+
+                        <!-- Text Input Tab -->
+                        <div id="text-tab" class="tab-content active">
+                            <div class="form-group">
+                                <label for="text-content">Enter text content to analyze:</label>
+                                <textarea 
+                                    id="text-content" 
+                                    placeholder="Paste the text you want to analyze for potential misinformation..."
+                                    rows="8"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- URL Input Tab -->
+                        <div id="url-tab" class="tab-content">
+                            <div class="form-group">
+                                <label for="url-content">Enter URL to analyze:</label>
+                                <input 
+                                    type="url" 
+                                    id="url-content" 
+                                    placeholder="https://example.com/news-article">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="analyze-btn" class="btn-primary">
+                                <i class="fas fa-search"></i>
+                                Analyze Content
+                            </button>
+                            <button id="clear-btn" class="btn-secondary">
+                                <i class="fas fa-eraser"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="results-section" class="results-section" style="display: none;">
+                        <div class="results-header">
+                            <h3>Analysis Results</h3>
+                            <div id="detection-id" class="detection-id"></div>
+                        </div>
+
+                        <div class="results-content">
+                            <!-- Risk Score -->
+                            <div class="risk-score-container">
+                                <div class="risk-score">
+                                    <div id="risk-meter" class="risk-meter">
+                                        <div class="meter-fill"></div>
+                                    </div>
+                                    <div class="risk-info">
+                                        <div id="risk-level" class="risk-level">Analyzing...</div>
+                                        <div id="confidence-score" class="confidence-score">Confidence: --</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detection Details -->
+                            <div id="detection-details" class="detection-details">
+                                <h4>Detection Details</h4>
+                                <div id="detection-content"></div>
+                            </div>
+
+                            <!-- Educational Insights -->
+                            <div id="educational-insights" class="educational-insights">
+                                <h4>Why This Matters</h4>
+                                <div id="insights-content"></div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div id="recommendations" class="recommendations">
+                                <h4>Recommendations</h4>
+                                <div id="recommendations-content"></div>
+                            </div>
+
+                            <!-- Feedback Section -->
+                            <div class="feedback-section">
+                                <h4>Was this analysis helpful?</h4>
+                                <div class="feedback-buttons">
+                                    <button class="feedback-btn" data-feedback="helpful">
+                                        <i class="fas fa-thumbs-up"></i> Helpful
+                                    </button>
+                                    <button class="feedback-btn" data-feedback="not-helpful">
+                                        <i class="fas fa-thumbs-down"></i> Not Helpful
+                                    </button>
+                                    <button class="feedback-btn" data-feedback="incorrect">
+                                        <i class="fas fa-exclamation-triangle"></i> Incorrect
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education-section" class="section">
+                <div class="hero">
+                    <h2>Learn to Spot Misinformation</h2>
+                    <p>Develop critical thinking skills and learn techniques to identify misleading content.</p>
+                </div>
+
+                <div class="education-container">
+                    <div class="education-grid">
+                        <div class="education-card">
+                            <div class="card-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3>Source Verification</h3>
+                            <p>Learn how to check the credibility of information sources and authors.</p>
+                            <button class="learn-more-btn" data-topic="sources">Learn More</button>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="card-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>Critical Thinking</h3>
+                            <p>Develop skills to analyze claims and identify logical fallacies.</p>
+                            <button class="learn-more-btn" data-topic="thinking">Learn More</button>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="card-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Fact-Checking</h3>
+                            <p>Discover reliable fact-checking resources and verification techniques.</p>
+                            <button class="learn-more-btn" data-topic="fact-checking">Learn More</button>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="card-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Emotional Manipulation</h3>
+                            <p>Recognize how emotions are used to spread misinformation.</p>
+                            <button class="learn-more-btn" data-topic="emotions">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div id="education-content" class="education-content" style="display: none;">
+                        <div class="content-header">
+                            <button id="back-to-topics" class="back-btn">
+                                <i class="fas fa-arrow-left"></i> Back to Topics
+                            </button>
+                        </div>
+                        <div id="education-detail" class="education-detail"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section id="stats-section" class="section">
+                <div class="hero">
+                    <h2>Detection Statistics</h2>
+                    <p>System performance and detection insights.</p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-detections">--</div>
+                            <div class="stat-label">Total Detections</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="suspicious-count">--</div>
+                            <div class="stat-label">Suspicious Content</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="credible-count">--</div>
+                            <div class="stat-label">Credible Content</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="avg-confidence">--%</div>
+                            <div class="stat-label">Avg Confidence</div>
+                        </div>
+                    </div>
+                    
+                    <div class="system-status">
+                        <h3>System Status</h3>
+                        <div id="system-status" class="status-indicator">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Checking...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Analyzing content...</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
